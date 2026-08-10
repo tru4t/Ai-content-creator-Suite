@@ -3,6 +3,9 @@ import google.generativeai as genai
 
 api_key = st.secrets["GOOGLE_API_KEY"]
 genai.configure(api_key=api_key)
+
+model = genai.GenerativeModel("gemini-3.5-flash")
+
 st.title("✍️ AI Content Creator Suite")
 
 topic = st.text_input("Enter your topic:", placeholder="e.g., Artificial Intelligence in Education")
@@ -17,9 +20,11 @@ if st.button("Generate Content"):
         emoji_instruction = "Use engaging emojis." if emoji_mode else "Do not use emojis."
         prompt = f"Act as a professional {platform} content creator. Write content about '{topic}'. Tone: {tone}. {emoji_instruction}"
 
-        response = model.generate_content(question)
-        generated_text = response.text
+        response = model.generate_content(prompt)
+
+        generated_text = response.text if hasattr(response, "text") else "⚠️ No content generated."
+
         st.subheader("Generated Content:")
         st.write(generated_text)
-        
+
         st.caption(f"Character Count: {len(generated_text)}")
