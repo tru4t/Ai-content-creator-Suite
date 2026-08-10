@@ -16,15 +16,10 @@ if st.button("Generate Content"):
     else:
         emoji_instruction = "Use engaging emojis." if emoji_mode else "Do not use emojis."
         prompt = f"Act as a professional {platform} content creator. Write content about '{topic}'. Tone: {tone}. {emoji_instruction}"
-        
-        response = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt
-        )
-        
+
+        response = model.generate_content(question)
         generated_text = response.text
         st.subheader("Generated Content:")
         st.write(generated_text)
         
-        # Helper features
         st.caption(f"Character Count: {len(generated_text)}")
