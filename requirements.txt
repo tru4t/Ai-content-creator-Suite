@@ -1,2 +1,2 @@
 streamlit
-goofle-generativeai
+google-generativeai
